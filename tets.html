@@ -1,0 +1,116 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage Form</title>
+    <style>
+        body {
+        font-family: Arial, sans-serif;
+        background: #f7f7f7;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        }
+        .form-container {
+        background: white;
+        padding: 20px 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        width: 300px;
+        }
+        input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        }
+        button {
+        width: 100%;
+        padding: 10px;
+        background: #007bff;
+        border: none;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+        }
+
+        .clear {
+        width: 100%;
+        padding: 10px;
+        background: #a6071f;
+        border: none;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;+
+        }
+        button:hover {
+        background: #0056b3;
+        }
+        .message {
+        margin-top: 10px;
+        color: green;
+        text-align: center;
+        }
+    </style>
+    </head>
+    <body>
+    <div class="form-container">
+        <h2>Save to Local Storage</h2>
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button class="save" onclick="saveData()">Save</button>
+        <button class="clear" onclick="clearData()">clear</button>
+
+        <div class="message" id="message"></div>
+    </div>
+
+    <script>
+        // save data
+        function saveData() {
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        if (name && email && password) {
+            // Create an objt
+            const userData = { name, email, password };
+
+            // Save to local storage
+            localStorage.setItem("userData", JSON.stringify(userData));
+
+            // Show message
+            document.getElementById("message").innerText = "Data saved successfully!";
+
+        
+        } else {
+            document.getElementById("message").innerText = "Please fill out all fields.";
+        }
+        }
+
+         // Added clear data function 
+         //clear all data 
+        function clearData() {
+        localStorage.clear();
+        
+        document.getElementById("message").innerText = "Data cleared!";
+        }
+        //if you want to delete sepecial item use 
+        // localStorage.removeItem("userData");
+    
+
+        function load() {
+            if (localStorage.getItem("userData") != null) {
+                const userData = JSON.parse(localStorage.getItem("userData"));
+                document.getElementById("name").value = userData.name;
+                document.getElementById("email").value = userData.email;
+                document.getElementById("password").value = userData.password;
+            }
+        }
+        load();
+    </script>
+    </body>
+    </html>
